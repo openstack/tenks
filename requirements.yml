@@ -1,10 +1,18 @@
 ---
 collections:
-  - name: openstack.cloud
-    version: ">=2.7.0,<3.0.0"
-  - name: stackhpc.linux
-    version: ">=1.6.4"
+  - name: https://opendev.org/openstack/ansible-collections-openstack
+    type: git
+    version: 2.7.0
+  - name: https://github.com/stackhpc/ansible-collection-linux
+    type: git
+    version: v1.7.0
 
 roles:
-  - src: stackhpc.libvirt-host
-  - src: stackhpc.libvirt-vm
+  - name: stackhpc.libvirt-host
+    src: https://github.com/stackhpc/ansible-role-libvirt-host
+    scm: git
+    version: v1.16.0
+  - name: stackhpc.libvirt-vm
+    src: https://github.com/stackhpc/ansible-role-libvirt-vm
+    scm: git
+    version: v1.17.4
